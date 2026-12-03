@@ -66,12 +66,12 @@ dependencies {
     implementation "dev.architectury:architectury-fabric:${project.architectury_version}"
 
 //    compileOnlyApi "mezz.jei:jei-${minecraft_version}-fabric-api:${jei_version}"
-    implementation "mezz.jei:jei-26.1.2-fabric:${jei_version}"
+    implementation "mezz.jei:jei-${minecraft_version}-fabric:${jei_version}"
 
     runtimeOnly "maven.modrinth:jade:${jade_version}+fabric"
 
     // https://modrinth.com/mod/kiwi/versions
-    implementation(annotationProcessor("maven.modrinth:kiwi:26.0.18+fabric"))
+    implementation(annotationProcessor("maven.modrinth:kiwi:26.2.0+fabric"))
 //    implementation fileTree(dir: "libs", include: ["*.jar"])
 //    annotationProcessor fileTree(dir: "libs", include: ["*.jar"])
 
@@ -132,8 +132,6 @@ publishMods {
         server = true
         accessToken = providers.environmentVariable("CURSE_TOKEN")
         minecraftVersions.add(minecraft_version)
-        minecraftVersions.add("26.1")
-        minecraftVersions.add("26.1.1")
         requires("kiwi-fabric")
         optional("cloth-config")
     }
@@ -141,8 +139,6 @@ publishMods {
         projectId = "lak1V0eP"
         accessToken = providers.environmentVariable("MODRINTH_TOKEN")
         minecraftVersions.add(minecraft_version)
-        minecraftVersions.add("26.1")
-        minecraftVersions.add("26.1.1")
         requires("kiwi")
         optional("cloth-config")
     }

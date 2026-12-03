@@ -4,9 +4,9 @@ import java.util.concurrent.CompletableFuture;
 
 import dev.lambdaurora.lambdynlights.api.data.ItemLightSourceDataProvider;
 import dev.lambdaurora.lambdynlights.api.item.ItemLuminance;
-import net.minecraft.advancements.criterion.DataComponentMatchers;
-import net.minecraft.advancements.criterion.ItemPredicate;
-import net.minecraft.advancements.criterion.MinMaxBounds;
+import net.minecraft.advancements.predicates.DataComponentMatchers;
+import net.minecraft.advancements.predicates.ItemPredicate;
+import net.minecraft.advancements.predicates.MinMaxBounds;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import snownee.lightingwand.CoreModule;
