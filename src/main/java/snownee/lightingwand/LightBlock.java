@@ -1,7 +1,5 @@
 package snownee.lightingwand;
 
-import com.mojang.serialization.MapCodec;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.util.RandomSource;
@@ -27,7 +25,6 @@ import snownee.lightingwand.util.ClientProxy;
 public class LightBlock extends Block implements SimpleWaterloggedBlock {
 	public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
 	public static final IntegerProperty LIGHT = IntegerProperty.create("light", 1, 15);
-	public static final MapCodec<LightBlock> CODEC = simpleCodec(LightBlock::new);
 
 	public LightBlock(Properties properties) {
 		super(properties);
@@ -82,10 +79,5 @@ public class LightBlock extends Block implements SimpleWaterloggedBlock {
 	public BlockState getStateForPlacement(BlockPlaceContext context) {
 		FluidState fluidstate = context.getLevel().getFluidState(context.getClickedPos());
 		return defaultBlockState().setValue(WATERLOGGED, fluidstate.getType() == Fluids.WATER);
-	}
-
-	@Override
-	protected MapCodec<? extends Block> codec() {
-		return CODEC;
 	}
 }

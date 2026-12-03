@@ -48,15 +48,11 @@ public class CoreModule extends AbstractModule {
 			.noTerrainParticles()
 			.lightLevel(state -> state.getValue(LightBlock.LIGHT))
 			.sound(SoundType.FROGLIGHT)));
-	@Name("light")
-	public static final KiwiGO<MapCodec<LightBlock>> LIGHT_CODEC = go(() -> LightBlock.CODEC, Registries.BLOCK_TYPE);
 	@NoItem
 	public static final BlockObject<Block> COLORED_LIGHT = block(
 			$ -> new ColoredLightBlock(CommonProxy.shimmerCompat ?
 					$.lightLevel(_ -> 0) :
 					$), LIGHT);
-	@Name("colored_light")
-	public static final KiwiGO<MapCodec<ColoredLightBlock>> COLORED_LIGHT_CODEC = go(() -> ColoredLightBlock.CODEC, Registries.BLOCK_TYPE);
 	public static final KiwiGO<DataComponentType<WandItemData>> WAND_ITEM_DATA = go(
 			() -> DataComponentType.<WandItemData>builder()
 					.persistent(WandItemData.CODEC)

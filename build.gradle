@@ -71,7 +71,7 @@ dependencies {
     runtimeOnly "maven.modrinth:jade:${jade_version}+fabric"
 
     // https://modrinth.com/mod/kiwi/versions
-    implementation(annotationProcessor("maven.modrinth:kiwi:26.2.0+fabric"))
+    implementation(annotationProcessor("maven.modrinth:kiwi:26.3.1+fabric"))
 //    implementation fileTree(dir: "libs", include: ["*.jar"])
 //    annotationProcessor fileTree(dir: "libs", include: ["*.jar"])
 

@@ -1,7 +1,7 @@
-// 26.2	-999999999-01-01T00:00:00	Lighting Wand/LW Recipes
-dca20ffb363aa8095708b387dfb60d1c882b2d43 data/lightingwand/advancement/recipes/misc/wand.json
+// 26.3	-999999999-01-01T00:00:00	Lighting Wand/LW Recipes
+cbfd732bc56cfa9c0b80735918fa1de3b60556d9 data/lightingwand/advancement/recipes/misc/repair.json
+196be64ae971a81a3d08be50c07dd51d1ca4ad64 data/lightingwand/advancement/recipes/misc/wand.json
+0055dff6cccde347f226034c1b30359cb831e9bb data/lightingwand/advancement/recipes/misc/wand_dyed.json
+97d9ab08812a67019066bafba25fc33a3282b286 data/lightingwand/recipe/repair.json
 59d5b3db42314f41fc8f3c0bb554a556097aafa9 data/lightingwand/recipe/wand.json
-b776efc2274de44d14ee56f9b184e5afb1dde911 data/minecraft/advancement/recipes/misc/repair.json
-4b111989e9fea4bb3ba67bb08d662486cf602d4f data/minecraft/advancement/recipes/misc/wand_dyed.json
-97d9ab08812a67019066bafba25fc33a3282b286 data/minecraft/recipe/repair.json
-f0b291f41437c844773da30fa003741df775fc8a data/minecraft/recipe/wand_dyed.json
+f0b291f41437c844773da30fa003741df775fc8a data/lightingwand/recipe/wand_dyed.json

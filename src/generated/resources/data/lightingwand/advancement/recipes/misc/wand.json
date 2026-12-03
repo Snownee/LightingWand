@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "lightingwand:wand"
+        "recipes": "lightingwand:wand"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
