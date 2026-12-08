@@ -4,6 +4,7 @@ import net.fabricmc.api.ClientModInitializer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.entity.NoopRenderer;
 import net.minecraft.world.entity.player.Player;
+import snownee.kiwi.Kiwi;
 import snownee.kiwi.loader.ClientPlatform;
 import snownee.lightingwand.CoreModule;
 import snownee.lightingwand.compat.ShimmerCompat;
@@ -24,9 +25,12 @@ public class ClientProxy implements ClientModInitializer {
 
 	@Override
 	public void onInitializeClient() {
-		// The client entity renderer registry is frozen at the end of Minecraft's constructor,
-		// so it has to be filled from the client entrypoint instead of the Kiwi module init.
-		ClientPlatform.registerEntityRenderer(CoreModule.PROJECTILE.getOrCreate(), NoopRenderer::new);
+		// The client entity renderer registry is frozen at the end of Minecraft's constructor, so the
+		// renderer has to be registered from the client entrypoint instead of the Kiwi module init.
+		// Client entrypoints are not ordered against each other, so make sure Kiwi has registered the
+		// game objects first (it is idempotent).
+		Kiwi.onInitialize();
+		ClientPlatform.registerEntityRenderer(CoreModule.PROJECTILE.get(), NoopRenderer::new);
 		if (CommonProxy.shimmerCompat) {
 			ShimmerCompat.init();
 		}

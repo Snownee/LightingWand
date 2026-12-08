@@ -19,8 +19,8 @@ public final class LightDispenseBehavior implements DispenseBehavior {
 	}
 
 	@Override
-	public DispenseResult execute(BlockSource source, ItemStack stack) {
-		if (!CommonConfig.shootProjectile || !WandItem.isUsable(stack)) {
+	public DispenseResult execute(BlockSource source, ItemStack dispensed) {
+		if (!CommonConfig.shootProjectile || !WandItem.isUsable(dispensed)) {
 			return DispenseResult.stoppingFailure();
 		}
 		ServerLevel level = source.level();
@@ -28,8 +28,8 @@ public final class LightDispenseBehavior implements DispenseBehavior {
 		Direction direction = source.state().getValue(DispenserBlock.FACING);
 		LightEntity entity = new LightEntity(level);
 		entity.setPos(dispensePosition.x(), dispensePosition.y(), dispensePosition.z());
-		entity.setLightValue(WandItem.getLightValue(stack));
-		entity.setColor(CoreModule.WAND.get().getCustomColor(stack).orElse(CommonConfig.defaultLightColor));
+		entity.setLightValue(WandItem.getLightValue(dispensed));
+		entity.setColor(CoreModule.WAND.get().getCustomColor(dispensed).orElse(CommonConfig.defaultLightColor));
 		entity.shoot(
 				direction.getStepX(),
 				direction.getStepY() + 0.1F,
@@ -42,8 +42,8 @@ public final class LightDispenseBehavior implements DispenseBehavior {
 				0,
 				level.getRandom().nextGaussian() * 0.1D));
 		level.addFreshEntity(entity);
-		stack.hurtAndBreak(1, level, null, _ -> {});
-		return DispenseResult.success(stack);
+		dispensed.hurtAndBreak(1, level, null, _ -> {});
+		return DispenseResult.success(dispensed);
 	}
 
 	@Override

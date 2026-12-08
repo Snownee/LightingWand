@@ -85,7 +85,7 @@ dependencies {
 //    implementation "maven.modrinth:uBKACKpl:zh7cZkGa"
 
     // LambDynamicLights has no 26.4 build yet, so it is compile-only until one is published (its 26.3
-    // mixins cannot be applied to 26.4). Running runDatagen therefore needs a 26.4 LambDynamicLights build.
+    // mixins cannot be applied to 26.4). Its dynamic light data is shipped as static resources.
     compileOnly("dev.lambdaurora.lambdynamiclights:lambdynamiclights-api:${project.lambdynamiclights_version}")
 //    localRuntime("dev.lambdaurora.lambdynamiclights:lambdynamiclights-runtime:${project.lambdynamiclights_version}")
 }
