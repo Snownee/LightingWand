@@ -8,6 +8,7 @@
 	"tip.lightingwand.color": "Color: %s",
 	"tip.lightingwand.opacity": "Opacity: %s%%",
 	"tip.lightingwand.noShimmer": "Shimmer not installed. Custom color is unavailable.",
+	"subtitles.lightingwand.wand.throw": "Light flies",
 	"gui.lightingwand.adjust_light": "Adjust Brightness",
 	"gui.lightingwand.brightness": "Brightness",
 	"gui.lightingwand.apply": "Apply",

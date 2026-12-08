@@ -12,6 +12,7 @@ import net.minecraft.core.component.predicates.DataComponentPredicate;
 import net.minecraft.core.dispenser.DispenseBehavior;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityType;
@@ -86,6 +87,10 @@ public class CoreModule extends AbstractModule {
 	public static final KiwiGO<BlockEntityType<ColoredLightBlockEntity>> LIGHT_TILE = blockEntity(
 			ColoredLightBlockEntity::new,
 			COLORED_LIGHT);
+	@Name("wand.throw")
+	public static final KiwiGO<SoundEvent> WAND_THROW = go(
+			() -> SoundEvent.createVariableRangeEvent(LW.id("wand.throw")),
+			Registries.SOUND_EVENT);
 	@Name("light_value")
 	public static final KiwiGO<DataComponentPredicate.Type<LightValuePredicate>> LIGHT_VALUE_PREDICATE = go(() -> new DataComponentPredicate.ConcreteType<>(
 			LightValuePredicate.CODEC));

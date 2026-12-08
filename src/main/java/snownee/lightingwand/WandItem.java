@@ -94,13 +94,12 @@ public class WandItem extends Item implements PreventUpdateAnimation {
 					}
 				}
 			} else if (rayTraceResult.getType() == HitResult.Type.MISS && CommonConfig.shootProjectile) {
-				// TODO: Sound subtitle
 				level.playSound(
 						null,
 						player.getX(),
 						player.getY(),
 						player.getZ(),
-						SoundEvents.EGG_THROW,
+						CoreModule.WAND_THROW.get(),
 						SoundSource.PLAYERS,
 						0.8F,
 						0.4F / (player.getRandom().nextFloat() * 0.4F + 0.8F));

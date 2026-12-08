@@ -8,6 +8,7 @@
 	"tip.lightingwand.color": "颜色：%s",
 	"tip.lightingwand.opacity": "不透明度：%s%%",
 	"tip.lightingwand.noShimmer": "Shimmer未安装。自定义颜色不可用。",
+	"subtitles.lightingwand.wand.throw": "光源飞出",
 	"gui.lightingwand.adjust_light": "调整亮度",
 	"gui.lightingwand.brightness": "亮度",
 	"gui.lightingwand.apply": "应用",
