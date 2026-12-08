@@ -1,2 +1,5 @@
 // 26.4	-999999999-01-01T00:00:00	Lighting Wand/Tags for minecraft:block
+09b2831c0bfd576739bdd4f65e50c318a45b338a data/minecraft/tags/block/dragon_transparent.json
 09b2831c0bfd576739bdd4f65e50c318a45b338a data/minecraft/tags/block/replaceable.json
+09b2831c0bfd576739bdd4f65e50c318a45b338a data/minecraft/tags/block/washed_away_by_fluids.json
+09b2831c0bfd576739bdd4f65e50c318a45b338a data/minecraft/tags/block/wither_immune.json
