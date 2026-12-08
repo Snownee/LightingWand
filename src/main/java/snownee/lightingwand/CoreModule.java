@@ -2,15 +2,16 @@ package snownee.lightingwand;
 
 import com.mojang.serialization.MapCodec;
 
+import java.util.List;
+
 import it.unimi.dsi.fastutil.objects.ReferenceSortedSets;
-import net.minecraft.core.Direction;
-import net.minecraft.core.Position;
 import net.minecraft.core.cauldron.CauldronInteractions;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.component.predicates.DataComponentPredicate;
+import net.minecraft.core.dispenser.DispenseBehavior;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.server.level.ServerLevel;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityType;
@@ -19,12 +20,10 @@ import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.display.SlotDisplay;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.level.block.LayeredCauldronBlock;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.Vec3;
 import snownee.kiwi.AbstractModule;
 import snownee.kiwi.BlockObject;
 import snownee.kiwi.Categories;
@@ -47,7 +46,7 @@ public class CoreModule extends AbstractModule {
 			.instabreak()
 			.noTerrainParticles()
 			.lightLevel(state -> state.getValue(LightBlock.LIGHT))
-			.sound(SoundType.FROGLIGHT)));
+			.sound(BlockSoundSets.FROGLIGHT)));
 	@NoItem
 	public static final BlockObject<Block> COLORED_LIGHT = block(
 			$ -> new ColoredLightBlock(CommonProxy.shimmerCompat ?
@@ -58,12 +57,19 @@ public class CoreModule extends AbstractModule {
 					.persistent(WandItemData.CODEC)
 					.networkSynchronized(WandItemData.STREAM_CODEC)
 					.build(), Registries.DATA_COMPONENT_TYPE);
+	public static final ResourceKey<List<DispenseBehavior>> WAND_DISPENSE = ResourceKey.create(
+			Registries.DISPENSE_BEHAVIOR,
+			LW.id("wand"));
+	public static final KiwiGO<MapCodec<LightDispenseBehavior>> LIGHT_DISPENSE = go(
+			() -> LightDispenseBehavior.MAP_CODEC,
+			Registries.DISPENSE_BEHAVIOR_TYPE);
 	@Category(Categories.TOOLS_AND_UTILITIES)
 	public static final ItemObject<WandItem> WAND = item($ -> new WandItem($.durability(CommonConfig.wandDurability)
 			.component(WAND_ITEM_DATA.getOrCreate(), WandItemData.DEFAULT)
+			.dispensed(WAND_DISPENSE)
 			.component(
 					DataComponents.TOOLTIP_DISPLAY,
-					new TooltipDisplay(false, ReferenceSortedSets.singleton(DataComponents.DYED_COLOR)))));
+					new TooltipDisplay(true, false, ReferenceSortedSets.singleton(DataComponents.DYED_COLOR)))));
 	public static final KiwiGO<RecipeSerializer<RepairRecipe>> REPAIR = go(() -> new RecipeSerializer<>(
 			RepairRecipe.CODEC,
 			RepairRecipe.STREAM_CODEC));
@@ -95,35 +101,6 @@ public class CoreModule extends AbstractModule {
 	@Override
 	protected void init(InitEvent event) {
 		event.enqueueWork(() -> {
-			if (CommonConfig.shootProjectile) {
-				DispenserBlock.registerBehavior(
-						WAND.get(), (source, stack) -> {
-							ServerLevel world = source.level();
-							if (!WandItem.isUsable(stack)) {
-								return stack;
-							}
-							Position iposition = DispenserBlock.getDispensePosition(source);
-							Direction Direction = source.state().getValue(DispenserBlock.FACING);
-							LightEntity entity = new LightEntity(world);
-							entity.setPos(iposition.x(), iposition.y(), iposition.z());
-							entity.setLightValue(WandItem.getLightValue(stack));
-							entity.setColor(WAND.get().getCustomColor(stack).orElse(CommonConfig.defaultLightColor));
-							entity.shoot(
-									Direction.getStepX(),
-									Direction.getStepY() + 0.1F,
-									Direction.getStepZ(),
-									1.3F + world.getRandom().nextFloat() * 0.4F,
-									0);
-							Vec3 motion = entity.getDeltaMovement();
-							entity.setDeltaMovement(motion.add(
-									world.getRandom().nextGaussian() * 0.1D,
-									0,
-									world.getRandom().nextGaussian() * 0.1D));
-							world.addFreshEntity(entity);
-							stack.hurtAndBreak(1, world, null, _ -> {});
-							return stack;
-						});
-			}
 			CauldronInteractions.WATER.put(
 					WAND.get(), (blockState, level, blockPos, player, interactionHand, itemStack) -> {
 						if (!itemStack.has(DataComponents.DYED_COLOR)) {

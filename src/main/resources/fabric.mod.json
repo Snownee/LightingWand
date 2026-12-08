@@ -21,6 +21,9 @@
 		"main": [
 			"snownee.lightingwand.util.CommonProxy"
 		],
+		"client": [
+			"snownee.lightingwand.util.ClientProxy"
+		],
 		"fabric-datagen": [
 			"snownee.lightingwand.datagen.LWDataGen"
 		],

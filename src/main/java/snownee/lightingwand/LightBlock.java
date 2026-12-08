@@ -2,6 +2,7 @@ package snownee.lightingwand;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.DustParticleOptions;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
@@ -9,6 +10,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.SimpleWaterloggedBlock;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition.Builder;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -72,7 +74,18 @@ public class LightBlock extends Block implements SimpleWaterloggedBlock {
 
 	@Override
 	public FluidState getFluidState(BlockState state) {
-		return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : Fluids.EMPTY.defaultFluidState();
+		return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : Fluids.EMPTY.defaultFluidState();
+	}
+
+	public static void playPlaceSound(Level level, BlockPos pos) {
+		BlockSoundSet sounds = CoreModule.LIGHT.get().defaultBlockState().getSounds(level);
+		sounds.placeSound().ifPresent(sound -> level.playSound(
+				null,
+				pos,
+				sound.value(),
+				SoundSource.BLOCKS,
+				sounds.volume(),
+				sounds.pitch() * (level.getRandom().nextFloat() * 0.4F + 0.8F)));
 	}
 
 	@Override

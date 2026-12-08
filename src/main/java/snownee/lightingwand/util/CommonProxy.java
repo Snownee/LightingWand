@@ -16,9 +16,6 @@ public class CommonProxy implements ModInitializer {
 		if (Platform.isModLoaded("team_reborn_energy")) {
 			TREnergyCompat.init();
 		}
-		if (Platform.isPhysicalClient()) {
-			ClientProxy.postRegister();
-		}
 	}
 
 	@Override

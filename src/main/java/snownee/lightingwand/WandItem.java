@@ -27,7 +27,6 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
 import net.minecraft.tags.FluidTags;
-import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -80,13 +79,7 @@ public class WandItem extends Item implements PreventUpdateAnimation {
 				}
 				BlockState state = level.getBlockState(pos);
 				if (!CoreModule.isLightBlock(state) && state.canBeReplaced()) {
-					level.playSound(
-							null,
-							pos,
-							SoundEvents.FROGLIGHT_PLACE,
-							SoundSource.BLOCKS,
-							1.0F,
-							player.getRandom().nextFloat() * 0.4F + 0.8F);
+					LightBlock.playPlaceSound(level, pos);
 					FluidState fluidstate = level.getFluidState(pos);
 					OptionalInt color = getCustomColor(stack);
 					Block block = color.isEmpty() ? CoreModule.LIGHT.get() : CoreModule.COLORED_LIGHT.get();
@@ -159,7 +152,7 @@ public class WandItem extends Item implements PreventUpdateAnimation {
 			if (alpha > .91F) {
 				alpha = 0;
 			}
-			alpha = Mth.clamp(alpha + .1F, 0, 1);
+			alpha = Math.clamp(alpha + .1F, 0F, 1F);
 			stack.set(CoreModule.WAND_ITEM_DATA.get(), new WandItemData(data.light(), alpha));
 			if (worldIn.getBlockEntity(pos) instanceof ColoredLightBlockEntity be) {
 				be.setColor(getColor(stack));

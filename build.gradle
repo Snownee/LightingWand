@@ -62,16 +62,18 @@ dependencies {
     }
     implementation "com.terraformersmc:modmenu:${project.modmenu_version}"
 
-    implementation "me.shedaniel:RoughlyEnoughItems-fabric:${project.rei_version}"
-    implementation "dev.architectury:architectury-fabric:${project.architectury_version}"
+    // REI, Architectury and JEI have no 26.4 builds yet, so they stay on their 26.3 releases and are
+    // compile-only until 26.4 ones are published (their 26.3 mixins cannot be applied to 26.4)
+    compileOnly "me.shedaniel:RoughlyEnoughItems-fabric:${project.rei_version}"
+    compileOnly "dev.architectury:architectury-fabric:${project.architectury_version}"
 
 //    compileOnlyApi "mezz.jei:jei-${minecraft_version}-fabric-api:${jei_version}"
-    implementation "mezz.jei:jei-${minecraft_version}-fabric:${jei_version}"
+    compileOnly "mezz.jei:jei-${jei_minecraft_version}-fabric:${jei_version}"
 
     runtimeOnly "maven.modrinth:jade:${jade_version}+fabric"
 
     // https://modrinth.com/mod/kiwi/versions
-    implementation(annotationProcessor("maven.modrinth:kiwi:26.3.1+fabric"))
+    implementation(annotationProcessor("maven.modrinth:kiwi:26.4.0+fabric"))
 //    implementation fileTree(dir: "libs", include: ["*.jar"])
 //    annotationProcessor fileTree(dir: "libs", include: ["*.jar"])
 
@@ -82,8 +84,10 @@ dependencies {
     // https://modrinth.com/mod/shimmer!/versions
 //    implementation "maven.modrinth:uBKACKpl:zh7cZkGa"
 
+    // LambDynamicLights has no 26.4 build yet, so it is compile-only until one is published (its 26.3
+    // mixins cannot be applied to 26.4). Running runDatagen therefore needs a 26.4 LambDynamicLights build.
     compileOnly("dev.lambdaurora.lambdynamiclights:lambdynamiclights-api:${project.lambdynamiclights_version}")
-    localRuntime("dev.lambdaurora.lambdynamiclights:lambdynamiclights-runtime:${project.lambdynamiclights_version}")
+//    localRuntime("dev.lambdaurora.lambdynamiclights:lambdynamiclights-runtime:${project.lambdynamiclights_version}")
 }
 
 processResources {

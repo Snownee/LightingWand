@@ -7,8 +7,6 @@ import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EntityType;
@@ -73,13 +71,13 @@ public class LightEntity extends ThrowableProjectile {
 		if (level.setBlock(
 				pos,
 				block.defaultBlockState()
-						.setValue(LightBlock.LIGHT, Mth.clamp(getLightValue(), 1, 15))
+						.setValue(LightBlock.LIGHT, Math.clamp(getLightValue(), 1, 15))
 						.setValue(LightBlock.WATERLOGGED, fluidstate.is(FluidTags.WATER) && fluidstate.getAmount() == 8),
 				11)) {
 			if (color != 0 && level.getBlockEntity(pos) instanceof ColoredLightBlockEntity be) {
 				be.setColor(color);
 			}
-			level.playSound(null, pos, SoundEvents.FROGLIGHT_PLACE, SoundSource.BLOCKS, 1.0F, level.getRandom().nextFloat() * 0.4F + 0.8F);
+			LightBlock.playPlaceSound(level, pos);
 		}
 		discardNextTick = true;
 	}

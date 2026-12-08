@@ -80,7 +80,7 @@ public class RepairRecipe extends NormalCraftingRecipe {
 				}
 			}
 		}
-		int damage = Mth.clamp(wand.getDamageValue() - Mth.ceil(wand.getMaxDamage() / ratio) * dust, 0, wand.getMaxDamage());
+		int damage = Math.clamp(wand.getDamageValue() - Mth.ceil(wand.getMaxDamage() / ratio) * dust, 0, wand.getMaxDamage());
 		ItemStack result = wand.copyWithCount(1);
 		result.setDamageValue(damage);
 		return result;
